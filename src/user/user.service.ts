@@ -41,7 +41,11 @@ export class UserService {
     apiUrl: string,
   ): Promise<any> {
     try {
-      const created = await User.create({ username, password, apiUrl });
+      const created = await User.create({
+        username: username.trim(),
+        password: password.trim(),
+        apiUrl: apiUrl.trim(),
+      });
 
       if (!created) {
         throw new InternalServerErrorException('User not created');
